@@ -27,15 +27,15 @@ We present OmniRSeg, an omni referring expression segmentation model for remote 
 
 ### Method
 
-Available prompts are mapped to a common condition-token interface and condition target-image feature extraction and shared mask decoding. Full-prompt and individual-prompt supervision are combined with disentangled gradient learning to support joint prompt use while retaining each modality's standalone capability.
-
 [![OmniRSeg architecture](docs/assets/backbone.png)](docs/assets/backbone.pdf)
+
+Available prompts are mapped to a common condition-token interface and condition target-image feature extraction and shared mask decoding. Full-prompt and individual-prompt supervision are combined with disentangled gradient learning to support joint prompt use while retaining each modality's standalone capability.
 
 ### Dataset
 
-OmniRSeg-70K extends existing image–text–mask annotations with synthesized speech and category-matched visual references. It contains 69,853 referring samples across 26 categories. The target masks are shared across prompt forms. Visual-only evaluation uses a visual-identifiable subset, and the seven-combination evaluation compares identical targets within this subset.
-
 [![Overview of OmniRSeg-70K](docs/assets/dataset.png)](docs/assets/dataset.pdf)
+
+OmniRSeg-70K extends existing image–text–mask annotations with synthesized speech and category-matched visual references. It contains 69,853 referring samples across 26 categories. The target masks are shared across prompt forms. Visual-only evaluation uses a visual-identifiable subset, and the seven-combination evaluation compares identical targets within this subset.
 
 The dataset is publicly available on [ModelScope](https://www.modelscope.cn/datasets/JuneJayZ/OmniRSeg-70K).
 
