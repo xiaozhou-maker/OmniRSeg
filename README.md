@@ -61,7 +61,7 @@ export OMNIRSEG_WEIGHTS_ROOT=/path/to/weights
 
 ### Training
 
-Prepare the pretrained encoders described in [install.md](docs/install.md), then train with the checkpoint-matched configuration:
+Prepare the pretrained encoders described in [install.md](docs/install.md), then train with the default configuration. It uses auxiliary coefficients of 1 for text, audio, and visual prompts and the released manifest to select 25% noisy audio in the training, validation, and test splits:
 
 ```bash
 NPROC_PER_NODE=4 bash scripts/train.sh
@@ -73,6 +73,15 @@ For a single GPU:
 python train.py --config configs/omnirseg.yaml --modality omni --disable-swanlab
 ```
 
+After training, evaluate the checkpoint selected by average validation mIoU:
+
+```bash
+python eval.py --config configs/omnirseg.yaml \
+  --checkpoint outputs/train/best_avg_miou.pth --tests all
+```
+
+The single-GPU command changes the effective batch size relative to the four-GPU setup. The training settings recorded with the existing downloadable checkpoint are documented separately in [checkpoint.md](docs/checkpoint.md).
+
 The configuration, checkpoint selection, and evaluation settings are described in [evaluation.md](docs/evaluation.md).
 
 ### Segmentation Evaluation
@@ -83,6 +92,8 @@ Evaluate text-only, visual-only, audio-only, and full-prompt segmentation:
 python eval.py --config configs/omnirseg.yaml \
   --checkpoint weights/best.pth --tests all
 ```
+
+The default evaluation uses the fixed 25% noisy-audio manifest. Add `--audio-source clean` for clean-audio evaluation.
 
 Evaluate all seven prompt combinations on the same eligible target samples:
 

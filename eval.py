@@ -144,7 +144,7 @@ def reduce_eval_sums(values, device, is_distributed):
     return tensor.cpu().tolist()
 
 
-def build_eval_loader(cfg, test_cfg, split, batch_size, workers, audio_source, is_distributed=False, rank=0, world_size=1):
+def build_eval_loader(cfg, test_cfg, split, batch_size, workers, audio_source, is_distributed=False, rank=0, world_size=1, audio_source_override=None):
     data_cfg = cfg["data"]
     dataset = OmniRSegDataset(
         data_root=data_cfg["data_root"],
@@ -157,7 +157,7 @@ def build_eval_loader(cfg, test_cfg, split, batch_size, workers, audio_source, i
         image_size=data_cfg.get("image_size", 896),
         max_tokens=data_cfg.get("max_tokens", 50),
         tokenizer_path=resolve_project_path(cfg["model"]["text_model_path"]),
-        audio_source=test_cfg.get("audio_source", audio_source),
+        audio_source=audio_source_override or test_cfg.get("audio_source", audio_source),
         mixed_audio_prob=data_cfg.get("mixed_audio_prob", 0.5),
         audio_noise_manifest=resolve_project_path(data_cfg.get("audio_noise_manifest")),
         include_visual_prompt=test_cfg.get("include_visual_prompt", test_cfg["modality"] in {"visual", "omni"}),
@@ -213,6 +213,8 @@ def write_results(results, output_dir, checkpoint, config_path, split, mask_thre
         f.write(f"split: {split}\n")
         f.write(f"mask_decode: {mask_decode}\n")
         f.write(f"mask_threshold: {mask_threshold}\n")
+        for row in results:
+            f.write(f"{row['name']}_audio_source: {row['audio_source']}\n")
         f.write("\n")
         f.write("test\tmIoU\toIoU\n")
         for row in results:
@@ -255,13 +257,14 @@ def main():
         for test_cfg in select_tests(eval_cfg.get("tests"), args.tests):
             loader = build_eval_loader(
                 cfg, test_cfg, split, batch_size, workers, audio_source,
-                is_distributed=is_distributed, rank=rank, world_size=world_size
+                is_distributed=is_distributed, rank=rank, world_size=world_size,
+                audio_source_override=args.audio_source,
             )
             stats = evaluate_one(
                 model, loader, device, test_cfg["modality"], mask_threshold, mask_decode,
                 is_distributed=is_distributed, rank=rank
             )
-            row = {"name": test_cfg["name"], **stats}
+            row = {"name": test_cfg["name"], "audio_source": loader.dataset.audio_source, **stats}
             results.append(row)
             if is_main_process(rank):
                 print(f"{row['name']}: mIoU={row['mIoU']:.2f}, oIoU={row['oIoU']:.2f}")

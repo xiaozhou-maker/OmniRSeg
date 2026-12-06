@@ -31,14 +31,14 @@ data:
   split_mode: omni
   image_size: 896
   max_tokens: 50
-  train_audio_source: clean
-  val_audio_source: clean
-  test_audio_source: clean
+  train_audio_source: fixed_mixed
+  val_audio_source: fixed_mixed
+  test_audio_source: fixed_mixed
   audio_noise_manifest: null
-  train_audio_noise_ratio: 0
-  val_audio_noise_ratio: 0
-  test_audio_noise_ratio: 0
-  mixed_audio_prob: 0.0
+  train_audio_noise_ratio: 25
+  val_audio_noise_ratio: 25
+  test_audio_noise_ratio: 25
+  mixed_audio_prob: 0.25
   deterministic_eval_text: true
   visual_prompt_types: mask
   visual_prompt_crop:
@@ -79,7 +79,7 @@ gdl:
   aux_schedule: round_robin
   warmup_epochs: 0
   alpha_text: 1.0
-  alpha_audio: 1.25
+  alpha_audio: 1.0
   alpha_visual: 1.0
   detach_omni_condition_tokens: true
   visual_aux_only_ok: true
@@ -103,7 +103,7 @@ eval:
   split: test
   batch_size: 2
   workers: 8
-  audio_source: clean
+  audio_source: fixed_mixed
   mask_decode: argmax
   mask_threshold: 0.5
   tests:
@@ -120,12 +120,10 @@ eval:
   - name: Audio-test
     split_mode: text_audio
     modality: audio
-    audio_source: clean
     include_visual_prompt: false
     use_visual_reference_bank: false
   - name: Omni-test
     split_mode: omni
     modality: omni
-    audio_source: clean
     include_visual_prompt: true
     use_visual_reference_bank: true

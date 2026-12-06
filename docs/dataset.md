@@ -40,3 +40,5 @@ The dataset contains 38,471 training, 11,753 validation, and 19,629 test samples
 The referring records provide text, target/category IDs, visual reference IDs, and visual-only eligibility. Pixel-level masks are stored in `instances.json`. Clean and noisy WAV files are indexed by referring ID. The noise manifest selects the samples that use `Mixed_Audio` under the fixed 25% setting; all other IDs use `Design_Audio`.
 
 Both audio directories contain 69,853 files. A noisy file's existence does not select it automatically: the configured audio source and noise manifest control its use.
+
+The supplied configuration uses `fixed_mixed` for training, validation, and testing, with the released 25% manifest. This selects noisy samples deterministically rather than drawing a new 25% subset on each iteration.

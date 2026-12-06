@@ -2,14 +2,20 @@
 
 - Repository: [JuneJayZ/OmniRSeg](https://www.modelscope.cn/models/JuneJayZ/OmniRSeg)
 - File: `best.pth`
-- Size: 3,810,950,669 bytes
-- SHA-256: `350afdd17b084e36df51d6a2f0a0b7efb7087d67125ec15100272b92b71cf04e`
+- Size: 3,810,661,373 bytes
+- SHA-256: `76f005cf54ac65a8739b8bdecbc3e20e6217f92db03228998da7701a4ca61374`
 
-The file is the native training checkpoint. Its model tensors, optimizer and scheduler states, and recorded training metadata were retained when it was renamed for publication.
+The file is a training checkpoint containing model parameters, optimizer and scheduler states, RNG states, and configuration metadata.
 
-The saved configuration records 40 planned epochs, seed 3407, four training processes, batch size 1 per process, clean audio for training/evaluation, and DGL auxiliary coefficients of 1.0 / 1.25 / 1.0 for text / audio / visual inputs. The supplied configuration retains these values and replaces machine-specific paths and logging settings. The raw saved epoch field is 33.
+## Configuration
 
-These are the settings retained with this particular released weight file. Audio-noise experiments are separate configurations and should identify their own training and evaluation sources.
+`configs/omnirseg.yaml` and the checkpoint configuration use DGL auxiliary coefficients of 1.0 / 1.0 / 1.0 for text / audio / visual inputs and fixed 25% noisy audio for training, validation, and testing. The remaining samples use clean audio. The released manifest determines which samples use noisy audio.
+
+## Configuration metadata correction
+
+The authors confirmed that the previous checkpoint contained incorrect configuration metadata. This release corrects that metadata to the settings above. It does not retrain the model or alter its learned parameters. Model tensors, optimizer and scheduler states, RNG states, epoch, and stored validation metrics are preserved and checked for equality against the original file. Resaving changes the file checksum.
+
+Other recorded settings include 40 planned epochs, seed 3407, four training processes, and batch size 1 per process. The saved `epoch` field is 33. New training runs write checkpoints to `outputs/train/`.
 
 ```bash
 sha256sum weights/best.pth
