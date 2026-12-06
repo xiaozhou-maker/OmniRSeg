@@ -1,0 +1,7 @@
+numpy==1.26.4
+Pillow==10.4.0
+PyYAML==6.0.3
+tqdm==4.67.3
+pycocotools==2.0.8
+transformers==5.5.4
+safetensors==0.7.0

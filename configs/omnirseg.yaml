@@ -1,0 +1,131 @@
+model:
+  eupe_weights: weights/EUPE-ConvNeXt-B/EUPE-ConvNeXt-B.pt
+  text_model_path: weights/gte-modernbert-base
+  audio_encoder_type: hubert
+  hubert_model_path: weights/hubert-base
+  audio_num_tokens: 16
+  audio_encoder_dtype: null
+  audio_keep_sequence: true
+  audio_max_condition_tokens: 499
+  embed_dim: 256
+  condition_dim: 768
+  visual_token_grid: 2
+  visual_token_stages:
+  - 1
+  - 2
+  visual_use_global_token: true
+  fusion_position: in_backbone
+  in_backbone_num_heads: 1
+  in_backbone_dropout: 0.0
+  use_cross_scale_refiner: true
+  in_backbone_fusion_type: rmsin_fusion
+  gate_mode: concat
+  freeze_text: false
+  text_train_layers: 10
+  freeze_audio: false
+  use_audio: true
+data:
+  data_root: data/OmniRSeg-70K
+  refsfile: null
+  instancesfile: null
+  split_mode: omni
+  image_size: 896
+  max_tokens: 50
+  train_audio_source: clean
+  val_audio_source: clean
+  test_audio_source: clean
+  audio_noise_manifest: null
+  train_audio_noise_ratio: 0
+  val_audio_noise_ratio: 0
+  test_audio_noise_ratio: 0
+  mixed_audio_prob: 0.0
+  deterministic_eval_text: true
+  visual_prompt_types: mask
+  visual_prompt_crop:
+    visual: true
+    omni: true
+    margin_ratio: 0.2
+    square: true
+    min_size: 64
+    source: mask
+train:
+  output_dir: outputs/train
+  modality: omni
+  batch_size: 1
+  workers: 8
+  seed: 3407
+  epochs: 40
+  lr: 3.0e-05
+  backbone_lr: 3.0e-05
+  fusion_lr: 3.0e-05
+  audio_lr: 3.0e-05
+  decoder_lr: 3.0e-05
+  text_lr: 3.0e-05
+  weight_decay: 0.01
+  scheduler: poly
+  poly_power: 0.9
+  eval_interval: 1
+  amp: false
+  find_unused_parameters: true
+  sync_batchnorm: true
+  omni_eval_modalities:
+  - text
+  - visual
+  - audio
+  - omni
+  omni_final_test: true
+gdl:
+  enable: true
+  aux_schedule: round_robin
+  warmup_epochs: 0
+  alpha_text: 1.0
+  alpha_audio: 1.25
+  alpha_visual: 1.0
+  detach_omni_condition_tokens: true
+  visual_aux_only_ok: true
+  clear_aux_fusion_grads: true
+  clear_aux_decoder_grads: true
+  clear_aux_shared_image_grads: false
+loss:
+  ce_weight: 0.9
+  dice_weight: 0.1
+  class_weights:
+  - 0.9
+  - 1.1
+  dice_reduction: sum
+swanlab:
+  enable: false
+  project: OmniRSeg
+  mode: local
+eval:
+  output_dir: outputs/eval
+  checkpoint: null
+  split: test
+  batch_size: 2
+  workers: 8
+  audio_source: clean
+  mask_decode: argmax
+  mask_threshold: 0.5
+  tests:
+  - name: Text-test
+    split_mode: text_audio
+    modality: text
+    include_visual_prompt: false
+    use_visual_reference_bank: false
+  - name: Visual-test
+    split_mode: visual
+    modality: visual
+    include_visual_prompt: true
+    use_visual_reference_bank: true
+  - name: Audio-test
+    split_mode: text_audio
+    modality: audio
+    audio_source: clean
+    include_visual_prompt: false
+    use_visual_reference_bank: false
+  - name: Omni-test
+    split_mode: omni
+    modality: omni
+    audio_source: clean
+    include_visual_prompt: true
+    use_visual_reference_bank: true

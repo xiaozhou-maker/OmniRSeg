@@ -1,0 +1,122 @@
+# OmniRSeg: Omni Referring Expression Segmentation for Remote Sensing
+
+Model: [OmniRSeg](https://www.modelscope.cn/models/JuneJayZ/OmniRSeg) &nbsp; Dataset: [OmniRSeg-70K](https://www.modelscope.cn/datasets/JuneJayZ/OmniRSeg-70K)
+
+## News
+
+- 2026/12/06: We have released the training and evaluation code.
+- 2026/12/06: We have released OmniRSeg-70K on ModelScope.
+- 2026/12/06: We have released the OmniRSeg checkpoint on ModelScope.
+
+## Introduction
+
+We present OmniRSeg, an omni referring expression segmentation model for remote sensing imagery. A shared condition-token interface allows text descriptions, spoken instructions, and masked visual references to guide target localization and mask prediction. OmniRSeg supports each prompt independently and all seven non-empty prompt combinations within one trained model.
+
+### Method
+
+Available prompts are mapped to a common condition-token interface and condition target-image feature extraction and shared mask decoding. Full-prompt and individual-prompt supervision are combined with disentangled gradient learning to support joint prompt use while retaining each modality's standalone capability.
+
+### Dataset
+
+OmniRSeg-70K extends existing image–text–mask annotations with synthesized speech and category-matched visual references. It contains 69,853 referring samples across 26 categories. The target masks are shared across prompt forms. Visual-only evaluation uses a visual-identifiable subset, and the seven-combination evaluation compares identical targets within this subset.
+
+The dataset is publicly available on [ModelScope](https://www.modelscope.cn/datasets/JuneJayZ/OmniRSeg-70K).
+
+## Getting Started
+
+### Installation
+
+```bash
+git clone https://github.com/xiaozhou-maker/OmniRSeg.git
+cd OmniRSeg
+```
+
+Refer to [install.md](docs/install.md) to prepare the environment and pretrained encoders.
+
+### Data Preparation
+
+Download OmniRSeg-70K from [ModelScope](https://www.modelscope.cn/datasets/JuneJayZ/OmniRSeg-70K). See [dataset.md](docs/dataset.md) for extraction instructions and the directory layout.
+
+```bash
+export OMNIRSEG_DATA_ROOT=/path/to/OmniRSeg-70K
+export OMNIRSEG_WEIGHTS_ROOT=/path/to/weights
+```
+
+### Training
+
+Prepare the pretrained encoders described in [install.md](docs/install.md), then train with the checkpoint-matched configuration:
+
+```bash
+NPROC_PER_NODE=4 bash scripts/train.sh
+```
+
+For a single GPU:
+
+```bash
+python train.py --config configs/omnirseg.yaml --modality omni --disable-swanlab
+```
+
+The configuration, checkpoint selection, and evaluation settings are described in [evaluation.md](docs/evaluation.md).
+
+### Segmentation Evaluation
+
+Evaluate text-only, visual-only, audio-only, and full-prompt segmentation:
+
+```bash
+python eval.py --config configs/omnirseg.yaml \
+  --checkpoint weights/best.pth --tests all
+```
+
+Evaluate all seven prompt combinations on the same eligible target samples:
+
+```bash
+python tools/eval_combinations.py --config configs/omnirseg.yaml \
+  --checkpoint weights/best.pth --output outputs/combinations.json
+```
+
+### Visualization
+
+Export a prediction, an overlay, and the target mask for an eligible test sample:
+
+```bash
+python tools/visualize.py --config configs/omnirseg.yaml \
+  --checkpoint weights/best.pth --prompts T+A+V --index 0 \
+  --output outputs/visualization
+```
+
+Use `--prompts T`, `A`, `V`, `T+A`, `T+V`, `A+V`, or `T+A+V` to select the available input types.
+
+See [visualization.md](docs/visualization.md) for the output files and additional options.
+
+## Model Zoo
+
+Trained weights are hosted on [ModelScope](https://www.modelscope.cn/models/JuneJayZ/OmniRSeg).
+
+| Model | Dataset | Encoders | Image size | Weights | Config |
+|---|---|---|---|---|---|
+| OmniRSeg | OmniRSeg-70K | GTE-ModernBERT / EUPE-ConvNeXt-B / HuBERT-Base | 896 × 896 | [best.pth](https://www.modelscope.cn/api/v1/models/JuneJayZ/OmniRSeg/repo?Revision=master&FilePath=best.pth) | [config](configs/omnirseg.yaml) |
+
+```bash
+mkdir -p weights
+wget -O weights/best.pth \
+  'https://www.modelscope.cn/api/v1/models/JuneJayZ/OmniRSeg/repo?Revision=master&FilePath=best.pth'
+```
+
+The download is a native training checkpoint containing model, optimizer, scheduler, and training metadata. See [checkpoint.md](docs/checkpoint.md) for its SHA-256 and retained configuration.
+
+## Acknowledgement
+
+We thank the following open-source projects and research contributions:
+
+- [RemoteSAM](https://github.com/1e12Leon/RemoteSAM)
+- [RMSIN](https://github.com/Lsan2401/RMSIN)
+- [EUPE](https://github.com/facebookresearch/EUPE)
+- [GTE-ModernBERT](https://huggingface.co/Alibaba-NLP/gte-modernbert-base)
+- [HuBERT](https://huggingface.co/facebook/hubert-base-ls960)
+- [Disentangled Gradient Learning](https://openaccess.thecvf.com/content/ICCV2025/papers/Wei_Boosting_Multimodal_Learning_via_Disentangled_Gradient_Learning_ICCV_2025_paper.pdf)
+
+OmniRSeg-70K builds on RRSISD and RISBench, whose authors we also thank.
+
+## Contact
+
+Please open an [issue](https://github.com/xiaozhou-maker/OmniRSeg/issues) for questions about OmniRSeg.
