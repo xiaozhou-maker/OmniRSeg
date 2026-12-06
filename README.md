@@ -1,12 +1,30 @@
-# OmniRSeg: Omni Referring Expression Segmentation for Remote Sensing
+<div align="center">
 
-Model: [OmniRSeg](https://www.modelscope.cn/models/JuneJayZ/OmniRSeg) &nbsp; Dataset: [OmniRSeg-70K](https://www.modelscope.cn/datasets/JuneJayZ/OmniRSeg-70K)
+# Omni Referring Expression Segmentation for Earth Observation
+
+[**Junjie Zhou**](https://multimodality.group/author/%E5%91%A8%E4%BF%8A%E6%9D%B0/)<sup>1,*&nbsp;<img src="docs/assets/hhu_logo.png" alt="Hohai University" style="height:1em;vertical-align:middle;"></sup>,
+[**Liang Yao**](https://multimodality.group/author/%E5%A7%9A%E4%BA%AE/)<sup>1,*&nbsp;<img src="docs/assets/hhu_logo.png" alt="Hohai University" style="height:1em;vertical-align:middle;"></sup>,
+[**Chuanyi Zhang**](https://ai.hhu.edu.cn/2023/0809/c17670a264073/page.htm)<sup>1&nbsp;<img src="docs/assets/hhu_logo.png" alt="Hohai University" style="height:1em;vertical-align:middle;"></sup>,
+**Haoyuan Wang**<sup>1&nbsp;<img src="docs/assets/hhu_logo.png" alt="Hohai University" style="height:1em;vertical-align:middle;"></sup>
+
+[**Qian Li**](https://cies.hhu.edu.cn/2024/1015/c21613a289936/page.htm)<sup>1&nbsp;<img src="docs/assets/hhu_logo.png" alt="Hohai University" style="height:1em;vertical-align:middle;"></sup>,
+[**Wenxiao Zhang**](https://xlechter.github.io/)<sup>1&nbsp;<img src="docs/assets/hhu_logo.png" alt="Hohai University" style="height:1em;vertical-align:middle;"></sup>,
+[**Fan Liu**](https://multimodality.group/author/%E5%88%98%E5%87%A1/)<sup>1,2,&dagger;&nbsp;<img src="docs/assets/hhu_logo.png" alt="Hohai University" style="height:1em;vertical-align:middle;"></sup>
+
+<sup>*</sup> Equal contribution. &nbsp; <sup>&dagger;</sup> Corresponding author.
+
+<sup>1</sup> Hohai University<br>
+<sup>2</sup> Key Laboratory of Water Big Data Technology of Ministry of Water Resources
+
+**Model:** [OmniRSeg](https://www.modelscope.cn/models/JuneJayZ/OmniRSeg) &nbsp;&nbsp; **Dataset:** [OmniRSeg-70K](https://www.modelscope.cn/datasets/JuneJayZ/OmniRSeg-70K) &nbsp;&nbsp; **Paper:** [OmniRSeg](https://openreview.net/pdf?id=XNmG4YvcTq)
+
+</div>
 
 ## News
 
-- 2026/12/06: We have released the training and evaluation code.
-- 2026/12/06: We have released OmniRSeg-70K on ModelScope.
-- 2026/12/06: We have released the OmniRSeg checkpoint on ModelScope.
+- **2026/12/06**: We have released the **training and evaluation code** on [GitHub](https://github.com/xiaozhou-maker/OmniRSeg).
+- **2026/12/06**: We have released the **OmniRSeg-70K dataset** on [ModelScope](https://www.modelscope.cn/datasets/JuneJayZ/OmniRSeg-70K).
+- **2026/12/06**: We have released the **OmniRSeg checkpoint** for `configs/omnirseg.yaml` on [ModelScope](https://www.modelscope.cn/models/JuneJayZ/OmniRSeg).
 
 ## Introduction
 
