@@ -11,7 +11,7 @@
 <sup>1</sup> Hohai University<br>
 <sup>2</sup> Key Laboratory of Water Big Data Technology of Ministry of Water Resources
 
-**Model:** [OmniRSeg](https://www.modelscope.cn/models/JuneJayZ/OmniRSeg) &nbsp;&nbsp; **Dataset:** [OmniRSeg-70K](https://www.modelscope.cn/datasets/JuneJayZ/OmniRSeg-70K) &nbsp;&nbsp; **Paper:** [OmniRSeg](https://openreview.net/pdf?id=XNmG4YvcTq)
+**Model:** [OmniRSeg](https://www.modelscope.cn/models/JuneJayZ/OmniRSeg) &nbsp;&nbsp; **Dataset:** [OmniRSeg-70K](https://www.modelscope.cn/datasets/JuneJayZ/OmniRSeg-70K) &nbsp;&nbsp; **Paper:** [OmniRSeg]([https://openreview.net/pdf?id=XNmG4YvcTq](https://arxiv.org/abs/2612.19142))
 
 </div>
 
